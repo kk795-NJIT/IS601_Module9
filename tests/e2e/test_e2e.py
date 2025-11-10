@@ -41,6 +41,9 @@ def test_calculator_add(page, fastapi_server):
     # Click the button that has the exact text "Add". This triggers the addition operation.
     page.click('button:text("Add")')
     
+    # Wait for the result element to have non-empty text (max 5 seconds)
+    page.wait_for_selector('#result:not(:empty)', timeout=5000)
+    
     # Use an assertion to check that the text within the result div (with id 'result') is exactly "15".
     # This verifies that the addition operation was performed correctly and the result is displayed as expected.
     assert page.inner_text('#result') == '15'
@@ -83,6 +86,7 @@ def test_calculator_subtract(page, fastapi_server):
     page.fill('#a', '20')
     page.fill('#b', '8')
     page.click('button:text("Subtract")')
+    page.wait_for_selector('#result:not(:empty)', timeout=5000)
     assert page.inner_text('#result') == '12'
 
 @pytest.mark.e2e
@@ -96,6 +100,7 @@ def test_calculator_multiply(page, fastapi_server):
     page.fill('#a', '7')
     page.fill('#b', '6')
     page.click('button:text("Multiply")')
+    page.wait_for_selector('#result:not(:empty)', timeout=5000)
     assert page.inner_text('#result') == '42'
 
 @pytest.mark.e2e
@@ -109,6 +114,7 @@ def test_calculator_divide(page, fastapi_server):
     page.fill('#a', '20')
     page.fill('#b', '4')
     page.click('button:text("Divide")')
+    page.wait_for_selector('#result:not(:empty)', timeout=5000)
     assert page.inner_text('#result') == '5'
 
 @pytest.mark.e2e
@@ -122,5 +128,6 @@ def test_calculator_with_floats(page, fastapi_server):
     page.fill('#a', '5.5')
     page.fill('#b', '2.5')
     page.click('button:text("Add")')
+    page.wait_for_selector('#result:not(:empty)', timeout=5000)
     assert page.inner_text('#result') == '8'
 

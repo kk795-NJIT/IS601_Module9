@@ -189,6 +189,14 @@
             const b = parseFloat(document.getElementById('b').value);
             const resultElement = document.getElementById('result');
     
+            // Validate inputs
+            if (isNaN(a) || isNaN(b)) {
+                resultElement.innerText = 'Error: Please enter valid numbers';
+                resultElement.classList.remove('success');
+                resultElement.classList.add('error');
+                return;
+            }
+    
             try {
                 const response = await fetch('/' + operation, {
                     method: 'POST',
@@ -201,7 +209,12 @@
                 console.log('Response Data:', data);
                 
                 if (response.ok) {
-                    resultElement.innerText = data.result;
+                    // Format result: remove decimal if it's a whole number
+                    const result = Number.isInteger(data.result) ? 
+                        data.result.toString() : 
+                        data.result.toString();
+                    
+                    resultElement.innerText = result;
                     resultElement.classList.remove('error');
                     resultElement.classList.add('success');
                 } else {

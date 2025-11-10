@@ -259,7 +259,7 @@ docker compose up --build
 
 ## 👨‍💻 Author
 
-**Student**: [Your Name]  
+**Student**: Kaushik Kumar (UCID : kk795)
 **Course**: IS601  
 **Module**: 9 - Docker and PostgreSQL Integration
 

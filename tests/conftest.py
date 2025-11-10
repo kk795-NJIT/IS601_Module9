@@ -1,10 +1,50 @@
-# tests/e2e/conftest.py
+# tests/conftest.py
 
 import subprocess
 import time
 import pytest
 from playwright.sync_api import sync_playwright
 import requests
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
+from sqlalchemy.pool import StaticPool
+import os
+
+# Configure test database (SQLite for CI/CD, or use in-memory)
+if os.getenv("CI"):
+    # Use SQLite in-memory database for GitHub Actions CI
+    TEST_DATABASE_URL = "sqlite:///:memory:"
+else:
+    # Use SQLite file-based database for local testing
+    TEST_DATABASE_URL = "sqlite:///./test.db"
+
+# Override DATABASE_URL for tests
+os.environ["DATABASE_URL"] = TEST_DATABASE_URL
+
+@pytest.fixture(scope='session')
+def setup_test_db():
+    """
+    Setup test database before running tests.
+    """
+    from app.database import Base, engine as prod_engine
+    
+    # Create engine for test database
+    if "sqlite" in TEST_DATABASE_URL:
+        engine = create_engine(
+            TEST_DATABASE_URL,
+            connect_args={"check_same_thread": False},
+            poolclass=StaticPool,
+        )
+    else:
+        engine = create_engine(TEST_DATABASE_URL)
+    
+    # Create all tables
+    Base.metadata.create_all(bind=engine)
+    
+    yield engine
+    
+    # Cleanup: Drop all tables after tests
+    Base.metadata.drop_all(bind=engine)
 
 @pytest.fixture(scope='session')
 def fastapi_server():

@@ -78,3 +78,43 @@
 2025-11-02 23:51:41,390 - __main__ - INFO - POST /divide - Dividing 1.2 / 1.1
 2025-11-02 23:51:41,391 - app.operations - INFO - Performing division: 1.2 / 1.1
 2025-11-02 23:51:41,391 - __main__ - INFO - Divide operation successful: 1.2 / 1.1 = 1.0909090909090908
+2025-11-10 15:07:19,006 - main - INFO - GET / - Serving homepage
+2025-11-10 15:18:25,671 - main - INFO - POST /add - Adding 5.0 + 3.0
+2025-11-10 15:18:25,672 - app.operations - INFO - Performing addition: 5.0 + 3.0
+2025-11-10 15:18:25,672 - main - INFO - Add operation successful: 5.0 + 3.0 = 8.0
+2025-11-10 16:09:45,273 - main - INFO - GET / - Serving homepage
+2025-11-10 16:10:18,738 - main - INFO - POST /subtract - Subtracting 102.0 - 2.0
+2025-11-10 16:10:18,739 - app.operations - INFO - Performing subtraction: 102.0 - 2.0
+2025-11-10 16:10:18,740 - main - INFO - Subtract operation successful: 102.0 - 2.0 = 100.0
+2025-11-10 16:16:20,420 - main - INFO - Starting up - Initializing database
+2025-11-10 16:16:20,434 - main - INFO - Database initialized successfully
+2025-11-10 16:16:30,246 - main - INFO - Starting up - Initializing database
+2025-11-10 16:16:30,257 - main - INFO - Database initialized successfully
+2025-11-10 16:16:52,192 - main - INFO - Starting up - Initializing database
+2025-11-10 16:16:52,204 - main - INFO - Database initialized successfully
+2025-11-10 16:17:24,066 - main - INFO - Starting up - Initializing database
+2025-11-10 16:17:24,079 - main - INFO - Database initialized successfully
+2025-11-10 16:23:43,386 - main - INFO - Starting up - Initializing database
+2025-11-10 16:23:43,399 - main - INFO - Database initialized successfully
+2025-11-10 16:24:04,556 - main - INFO - POST /add - Adding 10.0 + 5.0
+2025-11-10 16:24:04,557 - app.operations - INFO - Performing addition: 10.0 + 5.0
+2025-11-10 16:24:04,589 - main - INFO - Add operation successful and saved: 10.0 + 5.0 = 15.0 (ID: 4)
+2025-11-10 16:24:14,868 - main - INFO - GET /calculations - Retrieving all calculations
+2025-11-10 16:24:14,876 - main - INFO - Retrieved 3 calculations
+2025-11-10 16:24:18,772 - main - INFO - GET /users - Retrieving all users
+2025-11-10 16:24:18,779 - main - INFO - Retrieved 2 users
+2025-11-10 16:24:24,343 - main - INFO - GET /calculations/user/1 - Retrieving calculations for user 1
+2025-11-10 16:24:24,349 - main - INFO - Retrieved 2 calculations for user alice
+2025-11-10 16:24:30,577 - main - INFO - POST /subtract - Subtracting 20.0 - 8.0
+2025-11-10 16:24:30,578 - app.operations - INFO - Performing subtraction: 20.0 - 8.0
+2025-11-10 16:24:30,584 - main - INFO - Subtract operation successful and saved: 20.0 - 8.0 = 12.0 (ID: 5)
+2025-11-10 16:24:30,595 - main - INFO - POST /multiply - Multiplying 7.0 * 6.0
+2025-11-10 16:24:30,595 - app.operations - INFO - Performing multiplication: 7.0 * 6.0
+2025-11-10 16:24:30,597 - main - INFO - Multiply operation successful and saved: 7.0 * 6.0 = 42.0 (ID: 6)
+2025-11-10 16:24:30,610 - main - INFO - POST /divide - Dividing 100.0 / 4.0
+2025-11-10 16:24:30,610 - app.operations - INFO - Performing division: 100.0 / 4.0
+2025-11-10 16:24:30,612 - main - INFO - Divide operation successful and saved: 100.0 / 4.0 = 25.0 (ID: 7)
+2025-11-10 16:28:23,622 - main - INFO - GET / - Serving homepage
+2025-11-10 16:28:40,485 - main - INFO - POST /subtract - Subtracting 100.0 - 2.0
+2025-11-10 16:28:40,487 - app.operations - INFO - Performing subtraction: 100.0 - 2.0
+2025-11-10 16:28:40,543 - main - INFO - Subtract operation successful and saved: 100.0 - 2.0 = 98.0 (ID: 8)

@@ -71,16 +71,25 @@ jobs:
           playwright install
       
       - name: Run Unit Tests
+        env:
+          CI: "true"
+          DATABASE_URL: "sqlite:///:memory:"
         run: |
           source venv/bin/activate
           pytest tests/unit/ -v --tb=short --cov=app --cov-report=xml --cov-report=html --junitxml=test-results/unit-junit.xml
       
       - name: Run Integration Tests
+        env:
+          CI: "true"
+          DATABASE_URL: "sqlite:///:memory:"
         run: |
           source venv/bin/activate
           pytest tests/integration/ -v --tb=short --junitxml=test-results/integration-junit.xml
       
       - name: Run E2E Tests
+        env:
+          CI: "true"
+          DATABASE_URL: "sqlite:///:memory:"
         run: |
           source venv/bin/activate
           pytest tests/e2e/ -v --tb=short --junitxml=test-results/e2e-junit.xml
